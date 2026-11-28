@@ -37,7 +37,6 @@ A **fully local, self-hosted AI workstation** in one `docker compose up -d`: cha
 8. [Design decisions](#design-decisions)
 9. [Extending the project](#extending-the-project)
 10. [Troubleshooting](#troubleshooting)
-11. [Security and responsible use](#security-and-responsible-use)
 
 ---
 
