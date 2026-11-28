@@ -2,6 +2,18 @@
 
 A **fully local, self-hosted AI workstation** in one `docker compose up -d`: chat with your own documents, generate photoreal images, and edit photos. No API keys, no accounts, no cloud. Everything runs on your machine and your files never leave it.
 
+## CHAT
+<img width="1918" height="912" alt="image" src="https://github.com/user-attachments/assets/6de5746a-a64c-4844-8304-de2b29669e5c" />
+
+## IMAGE GENERATION
+<img width="1919" height="912" alt="image" src="https://github.com/user-attachments/assets/4415adaf-49e1-4c7c-b9d7-167f418ef537" />
+
+## DOCUMENT PANEL
+<img width="1919" height="920" alt="image" src="https://github.com/user-attachments/assets/504be697-8e30-43cd-b375-06d9d46d8876" />
+
+
+---
+
 | | |
 |---|---|
 | **Chat** | Local LLM through [Ollama](https://ollama.com). Streams answers word by word. |
