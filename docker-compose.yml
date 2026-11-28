@@ -1,0 +1,92 @@
+x-gpu: &gpu
+  resources:
+    reservations:
+      devices:
+        - driver: nvidia
+          count: all
+          capabilities: [gpu]
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: phitzai-ollama
+    env_file: config/.env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve &
+        PID=$$!
+        trap "kill $$PID" TERM INT
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull "$${EMBED_MODEL}" || true
+        ollama pull "$${CHAT_MODEL}" || true
+        wait $$PID
+    environment:
+      - OLLAMA_CONTEXT_LENGTH=${NUM_CTX:-8192}
+      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-24h}
+      - OLLAMA_MAX_LOADED_MODELS=${OLLAMA_MAX_LOADED_MODELS:-2}
+      - OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL:-1}
+      - OLLAMA_FLASH_ATTENTION=${OLLAMA_FLASH_ATTENTION:-1}
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    deploy: *gpu
+    healthcheck: 
+      test: ["CMD-SHELL", "ollama list | grep -qF \"$${CHAT_MODEL%%:*}\" && ollama list | grep -qF \"$${EMBED_MODEL%%:*}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 720
+      start_period: 20s
+
+  model-init:
+    build: .
+    image: phitzai:1.0
+    container_name: phitzai-models
+    env_file: config/.env
+    environment:
+      - HF_HOME=/models
+    command: ["python", "-m", "phitzai.download_models"]
+    volumes:
+      - ./storage/models:/models
+    restart: "no"
+
+  phitzai:
+    build: .
+    image: phitzai:1.0
+    container_name: phitzai
+    depends_on:
+      ollama:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+    env_file: config/.env                     
+    environment:       
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - HF_HOME=/models
+      - PHITZAI_CONFIG=/app/config
+      - STREAMLIT_SERVER_MAX_UPLOAD_SIZE=${MAX_UPLOAD_MB:-204800}
+      - STREAMLIT_SERVER_MAX_MESSAGE_SIZE=${MAX_UPLOAD_MB:-204800}
+    ports:
+      - "${PHITZAI_PORT:-8600}:8501"
+    volumes:
+      - ./config:/app/config          
+      - ./storage/documents:/app/storage/documents
+      - ./storage/index:/app/storage/index
+      - ./storage/images:/app/storage/images
+      - ./storage/models:/models
+    restart: unless-stopped
+    deploy: *gpu
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8501/_stcore/health',timeout=3).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  ollama_data:

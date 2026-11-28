@@ -1,0 +1,43 @@
+# One quote per line. A random one is shown on the chat start screen, a new one each session.
+# Lines starting with # are ignored. Edit, save, and click "New session" to see changes.
+# Turn the quote off with SHOW_QUOTE=false in config/.env
+Every bug is an assumption you haven't read yet.
+Logs never lie. People just read them late.
+Automate it once, thank yourself forever.
+Fast is fine. Reliable is better. Both is the job.
+Read the error message. Then read it again, slower.
+A quiet terminal is not an empty one.
+Ship small, break nothing, sleep well.
+Root access is a responsibility, not a trophy.
+Curiosity is the only exploit that works on everything.
+Your future self is reading this config. Be kind.
+Debugging is detective work where you are also the culprit.
+Backups are boring until the day they are everything.
+Make it work, make it clean, make it yours.
+The best firewall is understanding what you run.
+Complexity is a loan with a very high interest rate.
+Write the script now; the outage will not wait.
+Local first. Private by default.
+Know your system well enough to break it on purpose.
+One good question beats ten blind guesses.
+Small steps, verified, compound into big wins.
+Production remembers every shortcut.
+Patch early. Patch often. Patch calmly.
+Think in systems; fix in commands.
+The shell is a conversation. Speak clearly.
+Measure first, optimize second, brag third.
+Good defaults save more time than clever features.
+A clean diff is a love letter to your reviewer.
+Security is a habit, not a tool.
+When everything is on fire, check the last change first.
+Own your data, own your tools, own your pace.
+Stay curious, stay authorized, stay sharp.
+Docs are just future debugging, paid in advance.
+The model is only as good as the question you ask it.
+Uptime is built in quiet hours by careful people.
+Don't trust the output. Trust the test.
+Every great tool began as a script someone was tired of typing.
+Think twice, run once, log always.
+Today's quick fix is tomorrow's mystery.
+Build what you'd want to maintain at 3 a.m.
+Nothing leaves your machine. Nothing slows you down.
